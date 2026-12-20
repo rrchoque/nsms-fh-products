@@ -4,6 +4,7 @@ import { Logger, ValidationPipe } from '@nestjs/common';
 import { envs } from './config/index.js';
 
 async function bootstrap() {
+  const logger = new Logger('Main');
   const app = await NestFactory.create(AppModule);
 
   app.useGlobalPipes(
@@ -14,6 +15,6 @@ async function bootstrap() {
   );
 
   await app.listen(envs.port);
-  Logger.log(`Products Microservice running on port ${ envs.port }`);
+  logger.log(`Products Microservice running on port ${ envs.port }`);
 }
 await bootstrap();

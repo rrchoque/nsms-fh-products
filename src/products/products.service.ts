@@ -1,15 +1,28 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { CreateProductDto } from './dto/create-product.dto.js';
 import { UpdateProductDto } from './dto/update-product.dto.js';
+import { PrismaService } from '../prisma.service.js';
 
 @Injectable()
 export class ProductsService {
-  create(createProductDto: CreateProductDto) {
-    return createProductDto;
+
+  private logger = new Logger('ProductsService');
+
+  constructor(private readonly prisma: PrismaService) {
+    this.logger.log('ProductsService initialized');
+  }
+
+  async create(createProductDto: CreateProductDto) {
+
+    const product = await this.prisma.product.create({
+      data: createProductDto 
+    });
+
+    return product;
   }
 
   findAll() {
-    return `This action returns all products`;
+    return this.prisma.product.findMany();
   }
 
   findOne(id: number) {
