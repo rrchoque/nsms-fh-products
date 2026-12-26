@@ -59,9 +59,11 @@ export class ProductsService {
 
     const producto = await this.findOne(id);
 
+    const {id:_, ...data} = updateProductDto;
+
     return this.prisma.product.update({
       where: { id },
-      data: updateProductDto
+      data: data
     });
   }  
 
