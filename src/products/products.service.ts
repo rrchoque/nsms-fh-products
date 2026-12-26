@@ -25,10 +25,13 @@ export class ProductsService {
   async findAll(paginationDto: PaginationDto) {
 
     const { page, limit } = paginationDto;
-    const totalPage = await this.prisma.product.count();
+    const totalPage = await this.prisma.product.count({
+      where: { available: true }
+    });
 
     return {
       data: await this.prisma.product.findMany({
+        where: { available: true },
         take: limit,
         skip: (page - 1) * limit,
       }),
@@ -42,7 +45,7 @@ export class ProductsService {
 
   async findOne(id: number) {
     const product = await this.prisma.product.findUnique({
-      where: { id }
+      where: { id, available: true }
     });
 
     if( !product ) {
@@ -66,8 +69,15 @@ export class ProductsService {
 
     const producto = await this.findOne(id);
 
-    return this.prisma.product.delete({
-      where: { id }
+    // return this.prisma.product.delete({
+    //   where: { id }
+    // });
+
+    const product = await this.prisma.product.update({
+      where: { id },
+      data: { available: false }
     });
+
+    return product;
   }
 }
